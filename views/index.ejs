@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All posts</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Quera posts</h1>
+    <% for (post of posts) { %>
+        <div class="post">
+            <h2 class="user">@<%= post.userName %></h2>
+            <h3 class="content"><%= post.content %></h3>
+            <h4 class="like"><%= post.likes %></h4>
+            <a href="http://localhost:3000/posts/<%=post.userName%>">See post</a>
+            <a class="create-post" href="http://localhost:3000/posts/<%=post.userName%>/edit">Edit</a>
+            <form method="post" action="/posts/<%=post.userName%>?_method=DELETE"">
+                <button>Delete post</button>
+            </form>
+        </div>
+    <% } %>
+    <br>
+    <a class="create-post" href="http://localhost:3000/posts/new">Create new post</a>
+</body>
+</html>
